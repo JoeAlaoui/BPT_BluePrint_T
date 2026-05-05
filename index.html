@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarkhiss Support – Guide d'appel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --surface2: #e9ecef;
+    --surface3: #dee2e6;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #212529;
+    --text2: #6c757d;
+    --text3: #495057;
+    --accent: #4f8ef7;
+    --accent2: #7b6af0;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --tag-font: 'IBM Plex Mono', monospace;
+    --head-font: 'Syne', sans-serif;
+  }
+
+  body {
+    font-family: var(--head-font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  .call-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--tag-font);
+    font-size: 12px;
+    color: var(--green);
+    padding: 4px 12px;
+    border: 1px solid rgba(52,211,153,0.25);
+    border-radius: 20px;
+    background: rgba(52,211,153,0.06);
+  }
+  .pulse {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.6s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.75)} }
+
+  /* LAYOUT */
+  .app {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 56px);
+  }
+
+  /* SIDEBAR – breadcrumb trail */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0;
+  }
+  .sidebar-title {
+    font-family: var(--tag-font);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 0 1.25rem 1rem;
+  }
+  .trail-item {
+    padding: 0.6rem 1.25rem;
+    font-size: 13px;
+    color: var(--text2);
+    position: relative;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .trail-item:hover { color: var(--text); }
+  .trail-item.active { color: var(--accent); }
+  .trail-item::before {
+    content: '';
+    position: absolute; left: 1.25rem; top: 50%;
+    transform: translateY(-50%);
+    display: none;
+  }
+  .trail-label {
+    font-size: 11px;
+    font-family: var(--tag-font);
+    color: var(--text3);
+    padding: 0 1.25rem;
+    margin-top: 0.25rem;
+    display: block;
+    line-height: 1.4;
+  }
+  .trail-connector {
+    width: 1px;
+    height: 16px;
+    background: var(--border2);
+    margin: 0 0 0 calc(1.25rem + 6px);
+  }
+
+  /* MAIN PANEL */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .step-tag {
+    font-family: var(--tag-font);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .step-question {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+    max-width: 620px;
+  }
+  .step-sub {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* CHOICE GRID */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 0.5rem;
+  }
+  .choice-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text);
+    font-family: var(--head-font);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .choice-btn:hover {
+    border-color: var(--accent);
+    background: var(--surface3);
+    transform: translateY(-1px);
+  }
+  .choice-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .choice-title { font-weight: 500; }
+  .choice-sub { font-size: 12px; color: var(--text2); margin-top: 3px; font-weight: 400; }
+
+  /* YES/NO BUTTONS */
+  .yn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .yn-btn {
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    font-family: var(--head-font);
+    cursor: pointer;
+    transition: all 0.15s;
+    min-width: 100px;
+  }
+  .yn-btn.yes:hover { background: rgba(52,211,153,0.12); border-color: var(--green); color: var(--green); }
+  .yn-btn.no:hover  { background: rgba(248,113,113,0.12); border-color: var(--red); color: var(--red); }
+
+  /* RESOLUTION CARD */
+  .resolution-card {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 680px;
+  }
+  .resolution-card.success { border-color: rgba(52,211,153,0.3); }
+  .resolution-card.email   { border-color: rgba(79,142,247,0.3); }
+  .resolution-card.seance  { border-color: rgba(251,191,36,0.3); }
+
+  .res-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .res-icon { font-size: 20px; }
+  .res-title { font-size: 16px; font-weight: 600; }
+  .res-title.success { color: var(--green); }
+  .res-title.email   { color: var(--accent); }
+  .res-title.seance  { color: var(--amber); }
+
+  .response-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text2);
+    white-space: pre-wrap;
+    font-family: var(--tag-font);
+    margin-top: 0.75rem;
+  }
+  .copy-btn {
+    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    font-size: 12px;
+    font-family: var(--tag-font);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* STEPS LIST */
+  .steps-list { margin-top: 0.5rem; }
+  .step-line {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 0.5rem 0;
+    font-size: 13.5px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+  }
+  .step-line:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--tag-font);
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 20px;
+    padding-top: 2px;
+  }
+
+  /* BACK */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px;
+    color: var(--text3);
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--head-font);
+    transition: color 0.15s;
+    margin-top: 1rem;
+  }
+  .back-btn:hover { color: var(--text2); }
+
+  /* NEW CALL */
+  .new-call-btn {
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(79,142,247,0.4);
+    background: rgba(79,142,247,0.08);
+    color: var(--accent);
+    font-family: var(--head-font);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 1rem;
+    display: inline-block;
+  }
+  .new-call-btn:hover { background: rgba(79,142,247,0.15); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 0.5rem 0; }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(79,142,247,0.07);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 8px;
+    padding: 0.875rem 1.1rem;
+    font-size: 13px;
+    color: #7baef8;
+    line-height: 1.6;
+    max-width: 620px;
+  }
+  .warn-box {
+    background: rgba(251,191,36,0.07);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 8px;
+    padding: 0.875rem 1.1rem;
+    font-size: 13px;
+    color: #fbbf24;
+    line-height: 1.6;
+    max-width: 620px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--tag-font);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+  }
+  .tag.tech  { background: rgba(123,106,240,0.15); color: #a594f5; }
+  .tag.metro { background: rgba(251,191,36,0.15);  color: #fbbf24; }
+  .tag.pay   { background: rgba(52,211,153,0.15);  color: #34d399; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Tarkhiss Support — Guide d'appel
+  </div>
+  <div class="call-badge">
+    <div class="pulse"></div>
+    Appel en cours
+  </div>
+</header>
+
+<div class="app">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-title">Parcours actuel</div>
+    <div id="trail"></div>
+  </div>
+  <main id="main-panel"></main>
+</div>
+
+<script>
+const TREE = {
+  id: 'root',
+  tag: 'ÉTAPE 1',
+  question: 'Quel est le sujet principal de l\'appel ?',
+  sub: 'Sélectionnez la catégorie qui correspond à la demande de l\'appelant.',
+  type: 'choice',
+  choices: [
+    { icon: '👤', title: 'Création de compte', sub: 'Inscription, code de vérification', next: 'compte' },
+    { icon: '🔐', title: 'Connexion / OTP / MFA', sub: 'Authentification, code OTP', next: 'otp' },
+    { icon: '🏢', title: 'Identification opérateur', sub: 'Fiche opérateur, déclaration d\'activité', next: 'identification' },
+    { icon: '📄', title: 'Dossier cosmétique', sub: 'CE, CLV, AIMP', next: 'cosmetique' },
+    { icon: '💳', title: 'Paiement', sub: 'Fatourati, référence paiement', next: 'paiement' },
+    { icon: '📂', title: 'Suivi / correction de dossier', sub: 'Statut, retour pour correction', next: 'suivi' },
+    { icon: '❓', title: 'Autre / demande générale', sub: 'Portée, disponibilité des services', next: 'autre' },
+  ]
+};
+
+const NODES = {
+  compte: {
+    id: 'compte', tag: 'CRÉATION DE COMPTE', type: 'choice',
+    question: 'Quelle est la difficulté rencontrée ?',
+    sub: 'L\'accès à la plateforme se fait via https://tarkhiss.ammps.gov.ma',
+    choices: [
+      { icon: '📧', title: 'Code de vérification non reçu', next: 'compte_code' },
+      { icon: '🤔', title: 'Choix du type de profil', next: 'compte_profil' },
+      { icon: '✅', title: 'Procédure de création step-by-step', next: 'compte_steps' },
+    ]
+  },
+  compte_code: {
+    id: 'compte_code', tag: 'CODE DE VÉRIFICATION', type: 'yn',
+    question: 'L\'appelant a-t-il vérifié son dossier Spam / Courrier indésirable ?',
+    yes: { question: 'Le code est-il toujours absent après quelques minutes ?',
+      yes: { next: 'compte_code_retry' }, no: { next: 'resolve_compte_code_found' } },
+    no: { next: 'compte_code_spam' }
+  },
+  compte_code_spam: {
+    id: 'compte_code_spam', type: 'resolve', kind: 'steps',
+    tag: 'CONSEIL SPAM',
+    title: 'Vérification spam',
+    steps: [
+      'Demander à l\'appelant d\'ouvrir sa messagerie.',
+      'Accéder au dossier "Spam" ou "Courrier indésirable".',
+      'Rechercher un email provenant de tarkhiss.ammps.gov.ma.',
+      'Si trouvé : saisir le code avant expiration.',
+      'Si absent : attendre 2–3 minutes puis vérifier à nouveau.',
+    ]
+  },
+  compte_code_retry: {
+    id: 'compte_code_retry', type: 'resolve', kind: 'email',
+    tag: 'RELANCE DE CODE',
+    title: 'Relance du code et vérification adresse',
+    steps: [
+      'Demander à l\'appelant de relancer la demande de code depuis la plateforme si l\'option est disponible.',
+      'Vérifier que l\'adresse e-mail saisie lors de l\'inscription est correcte.',
+      'Si le problème persiste : inviter l\'appelant à envoyer un email au support en indiquant l\'adresse utilisée.',
+    ]
+  },
+  resolve_compte_code_found: {
+    id: 'resolve_compte_code_found', type: 'resolve', kind: 'success',
+    tag: 'RÉSOLUTION',
+    response: `Bonjour,
+
+Le code de vérification peut parfois être redirigé vers le dossier Spam ou Courrier indésirable. Nous vous invitons à le vérifier.
+
+Si le code s'y trouve, saisissez-le avant expiration afin de finaliser l'activation de votre compte.
+
+Nous restons à votre disposition.
+
+Cordialement,`
+  },
+  compte_profil: {
+    id: 'compte_profil', type: 'resolve', kind: 'steps',
+    tag: 'PROFIL UTILISATEUR',
+    title: 'Choisir le bon profil',
+    steps: [
+      'Citoyen : profil grand public avec accès limité. À utiliser pour les particuliers sans besoin d\'accès aux procédures opérateur.',
+      'Professionnel : profil opérateur. À utiliser pour les établissements souhaitant accéder aux procédures (CE, CLV, AIMP, déclaration d\'activité).',
+      'Membre AMMPS : usage interne agence uniquement. Ne pas orienter un opérateur externe vers ce profil.',
+    ]
+  },
+  compte_steps: {
+    id: 'compte_steps', type: 'resolve', kind: 'steps',
+    tag: 'CRÉATION DE COMPTE',
+    title: 'Étapes de création de compte',
+    steps: [
+      'Accéder à https://tarkhiss.ammps.gov.ma',
+      'Cliquer sur "Créer un compte" depuis l\'écran de connexion.',
+      'Choisir le profil : Citoyen, Professionnel ou Membre AMMPS.',
+      'Remplir le formulaire d\'inscription.',
+      'Accepter les termes, conditions et règles de confidentialité.',
+      'Saisir le code de vérification reçu par e-mail.',
+      'Une fois activé, le nom d\'utilisateur (format identifiant@tarkhiss.ammps.gov.ma) est communiqué par e-mail.',
+    ]
+  },
+
+  otp: {
+    id: 'otp', tag: 'AUTHENTIFICATION OTP/MFA', type: 'choice',
+    question: 'Quel est le problème d\'authentification ?',
+    choices: [
+      { icon: '🆕', title: 'Première activation OTP', next: 'otp_activation' },
+      { icon: '❌', title: 'Code OTP incorrect ou expiré', next: 'otp_incorrect' },
+      { icon: '📱', title: 'Perte ou changement de téléphone', next: 'otp_perte' },
+    ]
+  },
+  otp_activation: {
+    id: 'otp_activation', type: 'resolve', kind: 'steps',
+    tag: 'PREMIÈRE ACTIVATION',
+    title: 'Activation de l\'OTP – étapes',
+    steps: [
+      'L\'appelant se connecte à Tarkhiss. Un QR code s\'affiche.',
+      'Installer l\'application Karaz Authenticator (ou une autre app compatible).',
+      'Scanner le QR code depuis l\'application. Si pas de caméra : saisir manuellement la clé affichée sous le QR code.',
+      'Saisir le code à 6 chiffres généré par l\'application.',
+      'IMPORTANT : conserver soigneusement la phrase secrète fournie après activation. Elle sera nécessaire en cas de perte de téléphone.',
+    ]
+  },
+  otp_incorrect: {
+    id: 'otp_incorrect', type: 'yn',
+    tag: 'CODE OTP INCORRECT',
+    question: 'L\'appelant saisit-il bien le code le plus récent généré (< 30 secondes) ?',
+    yes: {
+      question: 'L\'option de réception du code OTP par e-mail est-elle disponible sur la plateforme ?',
+      yes: { next: 'otp_email_fallback' },
+      no: { next: 'otp_incorrect_resolution' }
+    },
+    no: { next: 'otp_renouvellement' }
+  },
+  otp_renouvellement: {
+    id: 'otp_renouvellement', type: 'resolve', kind: 'steps',
+    tag: 'RENOUVELLEMENT OTP',
+    title: 'Le code OTP se renouvelle toutes les 30 secondes',
+    steps: [
+      'Expliquer à l\'appelant que le code OTP est valide 30 secondes uniquement.',
+      'Demander de saisir le dernier code affiché par l\'application dès qu\'il apparaît.',
+      'Ne jamais communiquer le code OTP par e-mail ou téléphone (rappel de sécurité).',
+    ]
+  },
+  otp_email_fallback: {
+    id: 'otp_email_fallback', type: 'resolve', kind: 'steps',
+    tag: 'FALLBACK PAR E-MAIL',
+    title: 'Utiliser la réception OTP par e-mail',
+    steps: [
+      'Guider l\'appelant vers l\'option "Recevoir le code par e-mail" sur la page de connexion.',
+      'Vérifier que l\'adresse e-mail associée au compte est accessible.',
+      'Saisir le code reçu avant expiration.',
+    ]
+  },
+  otp_incorrect_resolution: {
+    id: 'otp_incorrect_resolution', type: 'resolve', kind: 'email',
+    tag: 'OTP TOUJOURS INCORRECT',
+    title: 'Le code est récent mais ne fonctionne pas',
+    steps: [
+      'Demander à l\'appelant de vérifier que l\'application correspond bien au compte Tarkhiss (plusieurs comptes possibles dans une même app).',
+      'Si le problème persiste : orienter vers l\'envoi d\'un email au support avec le nom d\'utilisateur Tarkhiss.',
+      'Ne jamais demander le code OTP à l\'appelant.',
+    ]
+  },
+  otp_perte: {
+    id: 'otp_perte', type: 'yn',
+    tag: 'PERTE DE TÉLÉPHONE',
+    question: 'L\'appelant dispose-t-il de sa phrase secrète ?',
+    yes: { next: 'otp_phrase_secrete' },
+    no: { next: 'otp_sans_phrase' }
+  },
+  otp_phrase_secrete: {
+    id: 'otp_phrase_secrete', type: 'resolve', kind: 'steps',
+    tag: 'RÉINITIALISATION OTP',
+    title: 'Utiliser la phrase secrète pour réinitialiser l\'OTP',
+    steps: [
+      'La phrase secrète permet de réinitialiser l\'accès OTP depuis un nouvel appareil.',
+      'Guider l\'appelant vers la section de réinitialisation OTP sur la plateforme.',
+      'Saisir la phrase secrète lorsque demandée.',
+      'Scanner ou saisir la nouvelle clé depuis la nouvelle application d\'authentification.',
+    ]
+  },
+  otp_sans_phrase: {
+    id: 'otp_sans_phrase', type: 'resolve', kind: 'email',
+    tag: 'SANS PHRASE SECRÈTE',
+    title: 'Phrase secrète non disponible',
+    steps: [
+      'Expliquer que sans phrase secrète, la réinitialisation nécessite une vérification d\'identité.',
+      'Demander uniquement : le nom d\'utilisateur Tarkhiss (format identifiant@tarkhiss.ammps.gov.ma).',
+      'Inviter l\'appelant à envoyer un email au support avec ces informations.',
+      'Ne jamais demander le mot de passe ni le code OTP.',
+    ]
+  },
+
+  identification: {
+    id: 'identification', tag: 'IDENTIFICATION OPÉRATEUR', type: 'choice',
+    question: 'Quel aspect de l\'identification ou de la déclaration ?',
+    choices: [
+      { icon: '🆕', title: 'Créer une nouvelle identification', next: 'id_creation' },
+      { icon: '📋', title: 'Lancer la déclaration d\'activité', next: 'id_declaration' },
+      { icon: '📝', title: 'Formulaire à signer et cacheter', next: 'id_formulaire' },
+      { icon: '🔄', title: 'Statut ou retour pour correction', next: 'id_statut' },
+    ]
+  },
+  id_creation: {
+    id: 'id_creation', type: 'resolve', kind: 'steps',
+    tag: 'NOUVELLE IDENTIFICATION',
+    title: 'Créer une identification opérateur',
+    steps: [
+      'Accéder à la page d\'accueil de Tarkhiss.',
+      'Cliquer sur "Nouvelle identification" ou passer par le menu : Identification opérateur > Nouvelle identification.',
+      'Renseigner les données administratives : type d\'opérateur, nom, raison sociale, adresse, registre de commerce, ICE, statut juridique.',
+      'Renseigner le représentant légal : nom, prénom, e-mail, qualité.',
+      'Ajouter les sites d\'activité (plusieurs sites possibles).',
+      'Sauvegarder ou Valider. Après validation : statut "Identifié" et bouton "Lancer la déclaration" disponible.',
+    ]
+  },
+  id_declaration: {
+    id: 'id_declaration', type: 'resolve', kind: 'steps',
+    tag: 'DÉCLARATION D\'ACTIVITÉ',
+    title: 'Lancer une déclaration d\'activité',
+    steps: [
+      'L\'identification opérateur doit d\'abord être finalisée (statut "Identifié").',
+      'Cliquer sur "Lancer déclaration", puis OK dans le pop-up de confirmation.',
+      'Sélectionner le type de déclaration : initiale ou modification.',
+      'Renseigner : type d\'activité, type de produits, catégorie, effectif, matériel disponible, coordonnées cosmétovigilance si requis.',
+      'Valider pour passer à l\'étape d\'attachement des documents.',
+    ]
+  },
+  id_formulaire: {
+    id: 'id_formulaire', type: 'resolve', kind: 'steps',
+    tag: 'FORMULAIRE DE DÉCLARATION',
+    title: 'Télécharger, signer et joindre le formulaire',
+    steps: [
+      'À l\'étape d\'attachement, télécharger le formulaire généré par la plateforme.',
+      'Remplir, signer et cacheter le formulaire.',
+      'Joindre le formulaire signé avec les autres documents requis.',
+      'Respecter les formats de fichiers indiqués.',
+      'Cocher la case de certification, puis cliquer sur "Valider".',
+    ]
+  },
+  id_statut: {
+    id: 'id_statut', type: 'resolve', kind: 'steps',
+    tag: 'STATUTS IDENTIFICATION',
+    title: 'Statuts possibles et actions',
+    steps: [
+      '"Brouillon" : demande non encore soumise. L\'appelant peut modifier et valider.',
+      '"Identifié" : demande validée. Le bouton "Lancer la déclaration" est disponible.',
+      'Si la demande a été retournée pour correction : consulter les motifs, corriger, puis valider à nouveau.',
+    ]
+  },
+
+  cosmetique: {
+    id: 'cosmetique', tag: 'DOSSIER COSMÉTIQUE', type: 'choice',
+    question: 'Quel type de procédure cosmétique ?',
+    sub: 'Seul le volet cosmétique est actuellement lancé et fonctionnel sur Tarkhiss.',
+    choices: [
+      { icon: '🏷️', title: 'Certificat d\'enregistrement (CE)', next: 'ce' },
+      { icon: '🌍', title: 'Certificat de libre vente (CLV)', next: 'clv' },
+      { icon: '📦', title: 'Autorisation d\'importation MP (AIMP)', next: 'aimp' },
+    ]
+  },
+  ce: {
+    id: 'ce', tag: 'CERTIFICAT D\'ENREGISTREMENT', type: 'choice',
+    question: 'Quel aspect du dossier CE ?',
+    choices: [
+      { icon: '🆕', title: 'Créer un nouveau dossier CE', next: 'ce_creation' },
+      { icon: '💳', title: 'Étape paiement – Attente paiement', next: 'paiement_ce' },
+      { icon: '📎', title: 'Fiche signalétique à signer', next: 'ce_fiche' },
+      { icon: '🔄', title: 'Dossier retourné / non conforme', next: 'ce_retour' },
+      { icon: '➕', title: 'Attente complément / recours', next: 'ce_complement' },
+    ]
+  },
+  ce_creation: {
+    id: 'ce_creation', type: 'resolve', kind: 'steps',
+    tag: 'NOUVEAU DOSSIER CE',
+    title: 'Créer un certificat d\'enregistrement',
+    steps: [
+      'Menu : Cosmétiques et hygiène corporelle > Certificat d\'enregistrement > Nouveau dossier.',
+      'Cliquer OK dans le pop-up de confirmation.',
+      'Sélectionner le type de demande : Nouvel enregistrement, Renouvellement quinquennal ou Mise à jour.',
+      'Renseigner le type de produit, nature, statut, catégorie.',
+      'Compléter les onglets : Identification, Références, Formule, Conservation, Propriétés, Commercialisation.',
+      'Renseigner les établissements : commettant, site de fabrication, conditionnement, contrôle, importation.',
+      'Valider pour passer à l\'étape d\'attachement.',
+    ]
+  },
+  ce_fiche: {
+    id: 'ce_fiche', type: 'resolve', kind: 'steps',
+    tag: 'FICHE SIGNALÉTIQUE CE',
+    title: 'Télécharger et joindre la fiche signalétique',
+    steps: [
+      'À l\'étape d\'attachement, télécharger la fiche signalétique générée.',
+      'Compléter, signer et cacheter la fiche.',
+      'Joindre la fiche avec tous les documents requis (formats respectés).',
+      'Des documents complémentaires peuvent être ajoutés si nécessaire.',
+      'Cocher la case de certification, puis valider.',
+    ]
+  },
+  paiement_ce: {
+    id: 'paiement_ce', type: 'resolve', kind: 'pay',
+    tag: 'PAIEMENT CE – FATOURATI',
+    title: 'Le dossier est en attente de paiement',
+    steps: [
+      'Confirmer que la demande est au statut "Attente paiement".',
+      'Le paiement se fait exclusivement via Fatourati (TGR non applicable).',
+      'Demander à l\'appelant de se munir de la référence Fatourati et du montant exact.',
+      'Guider vers le paiement (voir parcours Fatourati CIH Mobile si nécessaire).',
+      'Rappeler de conserver le reçu électronique après paiement.',
+    ]
+  },
+  ce_retour: {
+    id: 'ce_retour', type: 'resolve', kind: 'steps',
+    tag: 'DOSSIER CE RETOURNÉ',
+    title: 'Dossier retourné pour correction',
+    steps: [
+      'Le dossier est consultable dans : Cosmétiques et hygiène corporelle > Certificat d\'enregistrement > Demandes en cours.',
+      'L\'appelant doit ouvrir le dossier et consulter les motifs indiqués.',
+      'Corriger ou compléter les informations demandées.',
+      'Ajouter des précisions si nécessaire.',
+      'Valider à nouveau pour poursuivre le traitement.',
+      'Si un motif n\'est pas clair : demander la référence du dossier pour orientation plus précise.',
+    ]
+  },
+  ce_complement: {
+    id: 'ce_complement', type: 'choice',
+    tag: 'COMPLÉMENT / RECOURS CE',
+    question: 'S\'agit-il d\'un ajout de complément ou d\'un recours ?',
+    choices: [
+      { icon: '➕', title: 'Ajout complément (Attente complément)', next: 'ce_complement_add' },
+      { icon: '⚖️', title: 'Recours évaluation (Rejetée)', next: 'ce_recours' },
+    ]
+  },
+  ce_complement_add: {
+    id: 'ce_complement_add', type: 'resolve', kind: 'steps',
+    tag: 'AJOUT COMPLÉMENT',
+    title: 'Demande en attente de complément',
+    steps: [
+      'Accéder au dossier depuis : Demandes en cours > Ajout complément.',
+      'Consulter les remarques indiquées.',
+      'Ajouter les explications ou documents complémentaires.',
+      'Plusieurs documents peuvent être joints si la plateforme le permet.',
+      'Valider pour poursuivre le traitement.',
+    ]
+  },
+  ce_recours: {
+    id: 'ce_recours', type: 'resolve', kind: 'steps',
+    tag: 'RECOURS ÉVALUATION',
+    title: 'Recours sur dossier rejeté',
+    steps: [
+      'Concerne les dossiers au statut "Rejetée" avec possibilité de recours.',
+      'Accéder au dossier depuis : Demandes en cours > Recours évaluation.',
+      'Ajouter des explications en réponse aux remarques du service cosmétique.',
+      'Joindre un document complémentaire si nécessaire.',
+      'Soumettre le recours.',
+    ]
+  },
+
+  clv: {
+    id: 'clv', tag: 'CERTIFICAT DE LIBRE VENTE', type: 'choice',
+    question: 'Quel aspect du dossier CLV ?',
+    choices: [
+      { icon: '🆕', title: 'Créer un nouveau dossier CLV', next: 'clv_creation' },
+      { icon: '⚖️', title: 'Recours évaluation CLV', next: 'clv_recours' },
+    ]
+  },
+  clv_creation: {
+    id: 'clv_creation', type: 'resolve', kind: 'steps',
+    tag: 'NOUVEAU DOSSIER CLV',
+    title: 'Créer un certificat de libre vente',
+    steps: [
+      'Menu : Cosmétiques et hygiène corporelle > Certificat de libre vente > Nouveau dossier.',
+      'Indiquer si le certificat d\'enregistrement a été obtenu via Tarkhiss (Oui) ou hors plateforme (Non).',
+      'Si via Tarkhiss : sélectionner le produit dans la liste. Si hors plateforme : sélectionner l\'établissement demandeur.',
+      'Sélectionner les pays importateurs dans la liste multichoix.',
+      'Valider, puis joindre les documents requis à l\'étape d\'attachement.',
+    ]
+  },
+  clv_recours: {
+    id: 'clv_recours', type: 'resolve', kind: 'steps',
+    tag: 'RECOURS CLV',
+    title: 'Recours évaluation CLV',
+    steps: [
+      'Concerne les demandes CLV au statut "Rejeté avec possibilité de recours".',
+      'Ajouter des explications en réponse aux remarques du service cosmétique.',
+      'Joindre un document complémentaire si nécessaire.',
+    ]
+  },
+
+  aimp: {
+    id: 'aimp', tag: 'AUTORISATION D\'IMPORTATION MP', type: 'resolve', kind: 'steps',
+    title: 'Créer un dossier d\'autorisation d\'importation de matières premières',
+    steps: [
+      'Menu : Cosmétiques et hygiène corporelle > Autorisation d\'importation MP > Nouveau dossier.',
+      'Cliquer OK dans le pop-up de confirmation.',
+      'Sélectionner l\'établissement importateur depuis la liste des identifications.',
+      'Pour chaque substance : renseigner nom commercial, nom scientifique, fournisseur, pays, adresse fournisseur.',
+      'Des lignes de substances peuvent être ajoutées, dupliquées ou supprimées.',
+      'Joindre les documents requis (formats respectés).',
+      'Cocher la case de certification, puis valider.',
+    ]
+  },
+
+  paiement: {
+    id: 'paiement', tag: 'PAIEMENT', type: 'choice',
+    question: 'Quelle est la situation de paiement ?',
+    sub: 'Rappel : le paiement TGR n\'est plus applicable. Seul Fatourati est accepté.',
+    choices: [
+      { icon: '💳', title: 'Comment effectuer le paiement ?', next: 'paiement_comment' },
+      { icon: '🏦', title: 'Paiement via CIH Mobile', next: 'paiement_cih' },
+      { icon: '🔎', title: 'Référence Fatourati introuvable', next: 'paiement_ref' },
+      { icon: '⚠️', title: 'L\'appelant mentionne TGR', next: 'paiement_tgr' },
+    ]
+  },
+  paiement_comment: {
+    id: 'paiement_comment', type: 'resolve', kind: 'pay',
+    tag: 'PAIEMENT FATOURATI',
+    title: 'Procédure de paiement via Fatourati',
+    response: `Bonjour,
+
+Le paiement des frais liés à votre demande doit être effectué via Fatourati.
+
+Veuillez vous munir de la référence Fatourati associée à votre demande ainsi que du montant exact à régler.
+
+Depuis votre application bancaire, accédez au service de paiement des factures, sélectionnez Fatourati, saisissez la référence et le montant, puis validez l'opération.
+
+Nous vous invitons à conserver le reçu électronique généré après paiement.
+
+Cordialement,`
+  },
+  paiement_cih: {
+    id: 'paiement_cih', type: 'resolve', kind: 'pay',
+    tag: 'PAIEMENT CIH MOBILE',
+    title: 'Étapes paiement Fatourati via CIH Mobile',
+    steps: [
+      'Ouvrir l\'application CIH Mobile.',
+      'Accéder à "Payez vos factures".',
+      'Sélectionner "Liste des Facturiers".',
+      'Choisir "Autres Services".',
+      'Sélectionner "Fatourati".',
+      'Saisir la référence Fatourati et le montant exact.',
+      'Vérifier les informations, puis valider l\'opération.',
+      'Conserver le reçu électronique comme preuve de règlement.',
+    ]
+  },
+  paiement_ref: {
+    id: 'paiement_ref', type: 'resolve', kind: 'steps',
+    tag: 'RÉFÉRENCE FATOURATI',
+    title: 'Référence Fatourati introuvable',
+    steps: [
+      'La référence Fatourati est nécessaire pour effectuer le paiement.',
+      'Demander à l\'appelant de vérifier l\'avis de paiement ou l\'écran de paiement associé à sa demande sur la plateforme.',
+      'Si la référence n\'est pas visible : demander la référence du dossier pour vérification.',
+    ]
+  },
+  paiement_tgr: {
+    id: 'paiement_tgr', type: 'resolve', kind: 'pay',
+    tag: 'TGR NON APPLICABLE',
+    response: `Bonjour,
+
+Le paiement par TGR n'est plus applicable pour cette démarche. Le règlement doit désormais être effectué via Fatourati.
+
+Nous vous invitons à utiliser la référence Fatourati associée à votre demande ainsi que le montant exact à régler.
+
+Après validation du paiement, merci de conserver le reçu électronique généré par votre application bancaire.
+
+Cordialement,`
+  },
+
+  suivi: {
+    id: 'suivi', tag: 'SUIVI DE DOSSIER', type: 'choice',
+    question: 'Quel type de suivi ou correction ?',
+    choices: [
+      { icon: '🔍', title: 'Retrouver un dossier en cours', next: 'suivi_recherche' },
+      { icon: '✏️', title: 'Dossier retourné pour correction', next: 'suivi_retour' },
+      { icon: '🎨', title: 'Comprendre les codes couleur / droits', next: 'suivi_couleur' },
+    ]
+  },
+  suivi_recherche: {
+    id: 'suivi_recherche', type: 'resolve', kind: 'steps',
+    tag: 'RECHERCHE DE DOSSIER',
+    title: 'Accéder aux dossiers en cours',
+    steps: [
+      'CE : Cosmétiques > Certificat d\'enregistrement > Demandes en cours.',
+      'CLV : Cosmétiques > Certificat de libre vente > Dossiers en cours.',
+      'AIMP : Cosmétiques > Autorisation d\'importation MP > Dossiers en cours.',
+      'Déclaration activité : Déclaration > Déclaration activité > Demandes en cours.',
+      'Pour les dossiers délivrés : accéder à "Mes dossiers délivrés".',
+      'Critères de recherche disponibles : référence, nom produit, établissement, date de dépôt, statut.',
+    ]
+  },
+  suivi_retour: {
+    id: 'suivi_retour', type: 'resolve', kind: 'steps',
+    tag: 'CORRECTION DOSSIER',
+    title: 'Dossier retourné pour correction',
+    steps: [
+      'Accéder au dossier depuis les demandes en cours de la procédure concernée.',
+      'Consulter les motifs indiqués.',
+      'Corriger ou compléter les informations.',
+      'Ajouter des précisions si nécessaire.',
+      'Valider à nouveau pour relancer le traitement.',
+    ]
+  },
+  suivi_couleur: {
+    id: 'suivi_couleur', type: 'resolve', kind: 'steps',
+    tag: 'CODES COULEUR',
+    title: 'Signification des codes couleur',
+    steps: [
+      'Rouge : accès et modification verrouillés sauf pour le propriétaire. L\'appelant ne peut pas y accéder.',
+      'Orange : modification verrouillée pour l\'utilisateur concerné. Aucune autre personne ne peut y accéder.',
+      'Vert : demande non assignée. Accès et modification possibles pour les utilisateurs autorisés.',
+    ]
+  },
+
+  autre: {
+    id: 'autre', tag: 'DEMANDE GÉNÉRALE', type: 'resolve', kind: 'seance',
+    title: 'Portée des services disponibles',
+    steps: [
+      'Rappeler que seul le volet cosmétique est actuellement lancé et fonctionnel sur Tarkhiss.',
+      'Les procédures disponibles sont : CE, CLV, AIMP et déclaration d\'activité.',
+      'Pour toute demande hors volet cosmétique : ne pas confirmer de disponibilité. Indiquer que seul le volet cosmétique est opérationnel à ce stade.',
+      'Si la demande est métier/fonctionnelle sans procédure disponible : orienter vers les séances du mardi.',
+    ]
+  },
+};
+
+let history = [];
+let currentNode = null;
+let currentYnState = null;
+
+function renderTrail() {
+  const trail = document.getElementById('trail');
+  if (!history.length) { trail.innerHTML = '<div class="trail-item active" style="color:var(--text3);font-size:12px">Aucune navigation</div>'; return; }
+  trail.innerHTML = history.map((h, i) => `
+    <div>
+      <div class="trail-item ${i === history.length-1 ? 'active' : ''}" onclick="goBack(${i})" style="${i < history.length-1 ? 'opacity:0.5' : ''}">
+        ${h.label}
+      </div>
+      ${i < history.length-1 ? '<div class="trail-connector"></div>' : ''}
+    </div>
+  `).join('');
+}
+
+function goBack(idx) {
+  if (idx === history.length - 1) return;
+  history = history.slice(0, idx + 1);
+  const node = history[history.length - 1];
+  currentYnState = node.ynState || null;
+  renderScreen(node.nodeId, node.ynState);
+  renderTrail();
+}
+
+function pushHistory(label, nodeId, ynState) {
+  history.push({ label, nodeId, ynState: ynState || null });
+  renderTrail();
+}
+
+function renderScreen(nodeId, ynState) {
+  const node = nodeId === 'root' ? TREE : NODES[nodeId];
+  if (!node) return;
+  currentNode = node;
+  currentYnState = ynState || null;
+
+  const panel = document.getElementById('main-panel');
+  panel.innerHTML = '';
+
+  const tag = el('div', node.tag || '', 'step-tag');
+
+  if (node.type === 'choice') {
+    panel.appendChild(tag);
+    panel.appendChild(el('h1', node.question, 'step-question'));
+    if (node.sub) panel.appendChild(el('p', node.sub, 'step-sub'));
+    panel.appendChild(el('div', '', 'divider'));
+
+    const grid = document.createElement('div');
+    grid.className = 'choices';
+    (node.choices || []).forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="choice-icon">${c.icon}</span><div><div class="choice-title">${c.title}</div>${c.sub ? `<div class="choice-sub">${c.sub}</div>` : ''}</div>`;
+      btn.onclick = () => {
+        pushHistory(c.title, c.next);
+        renderScreen(c.next);
+      };
+      grid.appendChild(btn);
+    });
+    panel.appendChild(grid);
+
+  } else if (node.type === 'yn') {
+    const activeYn = ynState || node;
+    panel.appendChild(tag);
+    panel.appendChild(el('h1', activeYn.question, 'step-question'));
+    panel.appendChild(el('div', '', 'divider'));
+
+    const row = document.createElement('div');
+    row.className = 'yn-row';
+
+    const yesBtn = document.createElement('button');
+    yesBtn.className = 'yn-btn yes';
+    yesBtn.textContent = 'Oui';
+    yesBtn.onclick = () => {
+      const outcome = activeYn.yes;
+      pushHistory('Oui', outcome.next || nodeId, outcome.next ? null : outcome);
+      if (outcome.next) renderScreen(outcome.next);
+      else renderScreen(nodeId, outcome);
+    };
+
+    const noBtn = document.createElement('button');
+    noBtn.className = 'yn-btn no';
+    noBtn.textContent = 'Non';
+    noBtn.onclick = () => {
+      const outcome = activeYn.no;
+      pushHistory('Non', outcome.next || nodeId, outcome.next ? null : outcome);
+      if (outcome.next) renderScreen(outcome.next);
+      else renderScreen(nodeId, outcome);
+    };
+
+    row.appendChild(yesBtn);
+    row.appendChild(noBtn);
+    panel.appendChild(row);
+
+  } else if (node.type === 'resolve') {
+    renderResolveScreen(panel, node);
+  }
+
+  if (history.length > 1) {
+    const back = document.createElement('button');
+    back.className = 'back-btn';
+    back.innerHTML = '← Retour';
+    back.onclick = () => {
+      history.pop();
+      const prev = history[history.length - 1];
+      currentYnState = prev ? (prev.ynState || null) : null;
+      renderScreen(prev ? prev.nodeId : 'root', prev ? prev.ynState : null);
+      renderTrail();
+    };
+    panel.appendChild(back);
+  }
+}
+
+function renderResolveScreen(panel, node) {
+  const tag = el('div', node.tag || 'RÉSOLUTION', 'step-tag');
+  panel.appendChild(tag);
+  panel.appendChild(el('h1', node.title || 'Résolution', 'step-question'));
+  panel.appendChild(el('div', '', 'divider'));
+
+  const kind = node.kind || 'success';
+
+  if (kind === 'email') {
+    panel.appendChild(el('div', '⚠️ Si le problème n\'est pas résolu et ne peut l\'être pendant l\'appel (et non résolu après test en navigation privée) : orienter vers le support email.', 'warn-box'));
+  }
+  if (kind === 'seance') {
+    panel.appendChild(el('div', '📅 Pour les demandes métier ou fonctionnelles sans résolution technique possible : orienter vers les séances de travail du mardi.', 'warn-box'));
+  }
+
+  if (node.response) {
+    const card = document.createElement('div');
+    card.className = `resolution-card ${kind === 'pay' ? 'email' : kind}`;
+
+    const header = document.createElement('div');
+    header.className = 'res-header';
+
+    const iconMap = { success: '✅', email: '📧', seance: '📅', pay: '💳', steps: '📋' };
+    header.innerHTML = `<span class="res-icon">${iconMap[kind] || '📋'}</span><span class="res-title ${kind === 'pay' ? 'email' : kind}">${kind === 'success' ? 'Réponse prête à communiquer' : kind === 'pay' ? 'Réponse paiement' : 'Modèle de réponse email'}</span>`;
+    card.appendChild(header);
+
+    const box = document.createElement('div');
+    box.className = 'response-box';
+    box.textContent = node.response;
+    card.appendChild(box);
+
+    const copy = document.createElement('button');
+    copy.className = 'copy-btn';
+    copy.textContent = 'Copier la réponse';
+    copy.onclick = () => { navigator.clipboard.writeText(node.response); copy.textContent = 'Copié !'; setTimeout(() => copy.textContent = 'Copier la réponse', 2000); };
+    card.appendChild(copy);
+    panel.appendChild(card);
+  }
+
+  if (node.steps && node.steps.length) {
+    const card = document.createElement('div');
+    card.className = 'resolution-card';
+
+    const hdr = el('div', '📋 Étapes de guidage', 'res-title');
+    hdr.style.marginBottom = '0.75rem';
+    card.appendChild(hdr);
+
+    const list = document.createElement('div');
+    list.className = 'steps-list';
+    node.steps.forEach((s, i) => {
+      const row = document.createElement('div');
+      row.className = 'step-line';
+      row.innerHTML = `<span class="step-num">${String(i+1).padStart(2,'0')}</span><span>${s}</span>`;
+      list.appendChild(row);
+    });
+    card.appendChild(list);
+    panel.appendChild(card);
+  }
+
+  const newCall = document.createElement('button');
+  newCall.className = 'new-call-btn';
+  newCall.textContent = '+ Nouvel appel';
+  newCall.onclick = () => { history = []; renderScreen('root'); renderTrail(); };
+  panel.appendChild(newCall);
+}
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+pushHistory('Accueil', 'root');
+renderScreen('root');
+</script>
+</body>
+</html>
